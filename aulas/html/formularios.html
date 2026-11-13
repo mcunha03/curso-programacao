@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>formulários</title>
+    
+    
+    
+    </head>
+    
+    <body>
+        <form action="#" method="get" target="_blank" autocomplete="off">
+            <section>
+                <h1>Qual seu nome?</h1>
+
+                <fieldset>
+                    <legend>Escreva seu nome</legend>
+                    <p>
+                        <label for="nome">nome:</label>
+                        <input type="text" id="nome" name="nome" placeholder="seu nome" required>
+                    </p>
+                    <p> 
+                        <button type="submit">Enviar</button>
+                        <button type="reset">Limpar</button>
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                     <legend>Escreveu certo?</legend>
+                    <p>
+                        <label for="confirmação">escreveu certo?</label>
+                        <input type="checkbox" id="confirmação" name="confirmação" value="sim!">
+                    </p>
+                    <p> 
+                        <button type="submit">Enviar</button>
+                        <button type="reset">Limpar</button>
+                    </p>
+                </fieldset>
+
+                 <fieldset>
+                     <legend>Certeza?</legend>
+                    <p>
+                        <label for="confirmação2">Absoluta</label>
+                        <input type="radio" id="confirmação2" name="confirmação2" value="absoluta"><br>
+                        <label for="confirmação3">Acho que sim</label>
+                        <input type="radio" id="confirmação3" name="confirmação3" value="talvez"><br>
+                        <label for="confirmação4">Nao</label>
+                        <input type="radio" id="confirmação4" name="confirmação4" value="nao">
+                    </p>
+                    <p> 
+                        <button type="submit">Enviar</button>
+                        <button type="reset">Limpar</button>
+                    </p>
+                </fieldset>
+
+            </section>
+            
+        </form>
+    </body>
+</html>

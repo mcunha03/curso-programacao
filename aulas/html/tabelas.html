@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tabelas</title>
+
+    <style>
+       
+       body{
+            font-family: sans-serif;
+        }
+       
+        table {
+            border-collapse: collapse;
+            width: 1000px;
+            text-align: center;
+            margin: 0 auto;
+        }
+
+       
+        tbody, thead{
+            border: 1px solid black;
+            padding: 5px;
+            color:brown;
+            background: greenyellow;
+        }
+       
+        table tr,  table td{
+            border: 1px solid black;
+        }
+       
+        table caption{
+            font-size: 20px;
+            font-style:italic;
+            font-weight: bold;
+            color: darkblue;
+            background: lightgray;
+
+        }
+        
+        tfoot{
+            background: lightgray;
+        }
+
+        .responsive-table {
+          overflow: auto;  
+        }
+
+    </style>
+</head>
+
+<body>
+
+  <div class="responsive-table">
+
+    <table>
+        <caption>tabela de exemplo</caption>
+
+        <thead>
+            <tr>
+                <th>titulo 1</th>
+                <th>titulo 2</th>
+                <th>titulo 3</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td colspan="2">coluna dupla</td>
+                <td>celula 3</td>
+            </tr>
+            <tr>
+                <td>celula 4</td>
+                <td>celula 5</td>
+                <td>celula 6</td>
+            </tr>
+             <tr>
+                <td colspan="3">coluna tripla</td>
+            </tr>
+             <tr>
+                <td>celula 4</td>
+                <td>celula 5</td>
+                <td>celula 6</td>
+            </tr>
+             <tr>
+                <td rowspan="2">celula 4</td>
+                <td>celula 5</td>
+                <td>celula 6</td>
+            </tr>
+             <tr>
+                <td>celula 5</td>
+                <td>celula 6</td>
+            </tr>
+        </tbody>
+
+        <tfoot>
+            <tr>
+                <td>rodape 1</td>
+                <td>rodape 2</td>
+                <td>rodape 3</td>
+            </tr>
+        </tfoot>
+
+    </table>
+
+  </div>
+
+</body>
+
+</html>

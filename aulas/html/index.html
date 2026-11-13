@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula html</title>
+
+    <style>
+       
+       h1 {background: red }
+       
+       p {color: blue }
+
+        #começo {background-color: aqua}
+
+    </style>
+</head>
+<body> 
+
+    
+
+    <h1>
+        <a href="#">titulo  </a>        
+    </h1>
+
+    <section> 
+        <h2> tituro da section </h2>
+    </section>
+
+    <article> 
+        <h2>titulo do article</h2>
+    </article>
+
+    <h2> subtitulo </h2>
+    <h3> a importancia vai diminuindo conforme o numero aumenta</h3>
+    <h4> sub titulo </h4>
+    <h5> sub titulo </h5>
+    <h6> sub titulo </h6>
+
+/cada titulo com numero maior vem dentro do titulo anterior,
+ o subtitulo seguinte sempre sera fente e relacionado ao titulo anterior./
+
+    <h1 style="background-color: red;">tags anexas</h1>
+/as tags anexas só vão funcionar na tag na qual está anexada, não vai funcionar em outras tags,
+são chamdas de tags inline./
+
+    <p><b>tag b deixa o texto em negrito</b>
+    <strong> usado para deixar a palavra mais forte, além do visual muda forma como a palvra será dita, 
+    por exemplo quando o texto for ditado para acessibilidade.</strong>
+    <i>usado para deixar em italico</i>
+    <em>usado para dar enfase ao texto, fica em estilo de italico também mas é usado para dar enfase,
+    mesma ideia da acessibilidade do strong</em></p>
+
+
+    <a href="https://www.google.com" target="_blank">usado para anexar e colocar links na html</a>
+
+    <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png" alt="logo do google" width="200">
+/usado para anexar as imagens na html, o src é o caminho da imagem, o alt é o texto alternativo que vai aparecer caso a imagem não carregue, e o width é a largura da imagem./
+/podemos colcoar links dentro da imagem, para isso colocamos a tag img dentro da tag a, e o link vai ser anexado na tag a./
+
+
+
+    <div>div é uma tag de bloco, usada para agrupar elementos, e podemos colocar estilos nela, e ela vai afetar todos os elementos dentro dela</div>
+    <span>span é uma tag inline, usada para agrupar elementos, e podemos colocar estilos nela, e ela vai afetar todos os elementos dentro dela</span>
+/ambas são usadas para agrupar elementos, mas a div é uma tag de bloco e a span é uma tag inline, ou seja,
+ a div vai ocupar toda a largura da tela e a span vai ocupar apenas o espaço necessário para o conteúdo dentro dela./
+
+
+/exitem incontaveis tags na html, mas as mais usadas são essas, iremos conhecendo e descobrindo outras conforme a necessidade./
+
+
+    <span>textos mais soltos, com menos especificações</span>
+<br>
+    <div id="começo">Este é um span com ID,
+         quando for colcocar mas de um id por pagina precisam ter nomes difertentes</div>
+<br>
+    <span class="classe podemos ter varias iguais sempre que tiverem caracteristicas iguais">
+        pode ter varias difererntes tambem
+    </span>
+<br>
+
+
+
+<div style="width: 120px; height: 120px; background: red; text-align:center">
+conteudo
+</div> 
+
+
+<footer>footer é usado para colocar informações de rodapé, como direitos autorais, contatos, etc.</footer>
+
+</body>
+</html>
