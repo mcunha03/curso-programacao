@@ -1,3 +1,5 @@
+
+/*
 try {
 // é executado quando nao ha erros 
     console.log('Abri um arquivo');
@@ -13,6 +15,8 @@ try {
 // assim nao sabemos se vai executar o try ou o catch
 // entao se fecharmos em algum dos dois pode dar erro e nao fechar o arquivo 
 // por isso sempre fechamos no finally
+
+*/
 
 function retornaHora(data) {
     if (data && !(data instanceof Date)) {
@@ -34,7 +38,7 @@ try{
     console.log(hora);
 } catch (error) {
     // tratamento do erro
-    // console.error("Ocorreu um erro:", error.message);
+    console.error("Ocorreu um erro:", error.message);
 } finally {
     console.log('Tenha um bom dia');
 }
