@@ -18,3 +18,8 @@ setTimeout(function (){
 setTimeout(function (){
     console.log('O timer foi parado'); // pode usar o contador para mosttrar uma mensagem tambem.
 }, 5000);
+
+
+console.log('o codigo nao para de rodar') 
+// ele nao espera o setTimeout ou o setInterval acabar para continuar o 
+// codigo ele continua e qunado acaba a contagem ele volta e executa
