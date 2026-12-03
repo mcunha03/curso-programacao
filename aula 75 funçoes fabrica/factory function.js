@@ -19,3 +19,42 @@ function criaPessoa(nome, sobrenome, altura, peso) {
 const p1 = criaPessoa('mateus', 'cunha', 1.8, 79);
 console.log (p1.fala('falando bom dia'));
 console.log(p1.imc);
+console.log(p1.sobrenome);
+
+console.log('----');
+
+
+// ainda é factory function normal, mas nesse exemplo usamos duas fabricas e mostramos como ligar uma na outra
+
+function criarPessoa(nome) {
+    return {
+        nome, 
+        falar() {
+            console.log(nome + ' esta falando')
+        },
+    };
+}
+
+function criaProfessor (nome, materia) {
+    const pessoa = criarPessoa(nome);  // puxa o objeto da primeria fabrica e deixa salvo na const 
+    console.log("criando professor a partir de:", pessoa.nome);
+
+    const falaOriginal = pessoa.falar;
+
+    return {
+        ...pessoa, // é usado para copiar as propriedades do objeto na segunda fabrica
+        materia,
+        falar() {  // substitui e redefine o objeto que foi copiado da outra fabrica
+            falaOriginal();
+            console.log(" e o assunto de hoje é " + materia);
+        },
+
+        ensinar() {
+            console.log(pessoa.nome + " esta ensinando " + materia);
+        },
+    };
+}
+
+const sensei = criaProfessor("Mateus", "Judô");
+sensei.falar();
+sensei.ensinar();

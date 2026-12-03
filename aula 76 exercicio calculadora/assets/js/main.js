@@ -8,10 +8,11 @@ function criaCaulculadora() {
             this.pressionaEnter();
         }, 
 
+       
         pressionaEnter() {
-            document.addEventListener('keydown', e => {
+             document.addEventListener('keydown', e => {
                 if (e.key === 'Enter') {
-                    e.preventDefault();
+                    e.preventDefault(); // impede o clique padrão no último botão focado
                     this.realizaConta();
                 }
             });
