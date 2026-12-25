@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loops: for and while</title>
+<style>
+:root{--ink:#1b2a41;--mut:#52637a;--acc:#1f6feb;--soft:#eaf2ff;--line:#d9e0ea}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 18px 64px}
+h1{font-size:32px;line-height:1.2;margin:0 0 6px}h2{font-size:22px;margin:42px 0 8px}
+h3{font-size:18px;margin:24px 0 6px}p{margin:10px 0}.lead{color:var(--mut);font-size:18px}
+pre{background:#101b2d;color:#e6edf7;padding:16px;border-radius:8px;overflow-x:auto;font:15px/1.55 Consolas,Menlo,monospace}
+code{font-family:Consolas,Menlo,monospace}p code,li code,td code{background:#eff3f8;padding:1px 5px;border-radius:4px;font-size:.92em}
+.out{background:#f5f7fa;color:var(--ink);border:1px solid var(--line)}
+.key{background:var(--soft);border:1px solid #bcd5ff;border-radius:8px;padding:14px 16px;margin:16px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut)}
+svg{width:100%;height:auto;margin:18px 0;display:block}a{color:var(--acc)}
+</style></head><body><main>
+<h1>Loops: <code>for</code> and <code>while</code></h1>
+<p class="lead">How to make the computer repeat work, and know when to stop.</p>
+
+<svg viewBox="0 0 720 300" role="img" aria-label="Flow of a loop: start, check the condition, run the body, update, check again; when the condition is false, continue the program" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b2a41"/></marker></defs>
+<rect x="190" y="12" width="515" height="185" rx="12" fill="#eaf2ff" stroke="#1f6feb" stroke-width="2"/>
+<text x="655" y="38" fill="#1f6feb" font-weight="700">The loop</text>
+<g fill="#fff" stroke="#1b2a41" stroke-width="1.5"><rect x="15" y="80" width="120" height="50" rx="8"/><rect x="210" y="80" width="140" height="50" rx="8"/><rect x="410" y="80" width="110" height="50" rx="8"/><rect x="575" y="80" width="110" height="50" rx="8"/><rect x="180" y="238" width="200" height="50" rx="8"/></g>
+<g fill="#1b2a41"><text x="75" y="111">Start</text><text x="280" y="111">Condition?</text><text x="465" y="111">Body</text><text x="630" y="111">Update</text><text x="280" y="269">Rest of program</text><text x="380" y="96" font-size="15">true</text><text x="310" y="222" font-size="15">false</text></g>
+<g fill="none" stroke="#1b2a41" stroke-width="2" marker-end="url(#a)"><path d="M135 105H208"/><path d="M350 105H408"/><path d="M520 105H573"/><path d="M630 130V172H310V132"/><path d="M270 130V236"/></g>
+</svg>
+
+<h2>1. The situation</h2>
+<p>Your academy charges a monthly fee. Three students, Ana, Bruno and Carla, pay R$ 120, R$ 150 and R$ 120. You want the total.</p>
+<p>We keep the fees in an <b>array</b>, which is a list of values. Each value has a position called an <b>index</b>, and the first index is <b>0</b>, not 1.</p>
+<pre><code>const fees = [120, 150, 120];
+const total = fees[0] + fees[1] + fees[2];
+console.log(total);</code></pre>
+<pre class="out">390</pre><p>Correct. So far, no problem.</p>
+
+<h2>2. What breaks</h2>
+<p>Diego joins the academy and pays R$ 150. You add his fee to the list:</p>
+<pre><code>const fees = [120, 150, 120, 150];
+const total = fees[0] + fees[1] + fees[2];
+console.log(total);</code></pre>
+<pre class="out">390</pre>
+<p>The right answer is <b>540</b>. There is no error message, but the result is wrong. That makes the bug hard to notice.</p>
+
+<h2>3. Why it breaks</h2>
+<p>You wrote one instruction for each student. The list grew, but the instructions didn't. With 80 students, you would need 80 pieces of code, and a change for every new student.</p>
+<p>What you really want to say is: “for <b>every</b> fee in the list, add it to the total”.</p>
+
+<h2>4. The name</h2>
+<div class="key">This is a <b>loop</b>: a block of code that repeats while a condition is true. Each repetition is called an <b>iteration</b>.</div>
+
+<h2>5. The solution</h2>
+<h3>The <code>for</code> loop: you can count the repetitions</h3>
+<pre><code>const fees = [120, 150, 120, 150];
+let total = 0;
+
+for (let i = 0; i &lt; fees.length; i++) {
+  total = total + fees[i];
+}
+
+console.log(total);</code></pre>
+<pre class="out">540</pre>
+<p>The line with <code>for</code> has three parts, separated by <code>;</code></p>
+<div class="scroll"><table>
+<tr><th>Part</th><th>Meaning</th><th>When it runs</th></tr>
+<tr><td><code>let i = 0</code></td><td>Start counting at 0</td><td>Once, at the beginning</td></tr>
+<tr><td><code>i &lt; fees.length</code></td><td>Is there still a fee to read?</td><td>Before every iteration</td></tr>
+<tr><td><code>i++</code></td><td>Add 1 to <code>i</code></td><td>After every iteration</td></tr></table></div>
+<p>Step by step:</p>
+<div class="scroll"><table>
+<tr><th><code>i</code></th><th><code>i &lt; 4</code></th><th><code>fees[i]</code></th><th><code>total</code></th></tr>
+<tr><td>0</td><td>true</td><td>120</td><td>120</td></tr><tr><td>1</td><td>true</td><td>150</td><td>270</td></tr>
+<tr><td>2</td><td>true</td><td>120</td><td>390</td></tr><tr><td>3</td><td>true</td><td>150</td><td>540</td></tr>
+<tr><td>4</td><td><b>false</b></td><td>–</td><td>stop: 540</td></tr></table></div>
+<p><b>What each change fixes:</b> <code>fees[i]</code> replaces the fixed positions, and <code>fees.length</code> follows the size of the list. When a new student joins, the code stays the same.</p>
+
+<h3>The <code>while</code> loop: you know when to stop, not how many times</h3>
+<p>You want new mats that cost R$ 1,000, and you save R$ 300 per month. How many months will it take?</p>
+<pre><code>let saved = 0;
+let months = 0;
+
+while (saved &lt; 1000) {
+  saved = saved + 300;
+  months++;
+}
+
+console.log(months, saved);</code></pre>
+<pre class="out">4 1200</pre>
+<p>After 3 months you have 900, which is less than 1,000, so the loop runs again. After 4 months you have 1,200, so it stops.</p>
+<div class="key"><b>How to choose:</b> to go through a list or count a known number of times, use <code>for</code>. To repeat until something changes, use <code>while</code>.</div>
+
+<h2>6. Be careful</h2>
+<h3>The infinite loop</h3>
+<pre><code>let saved = 0;
+while (saved &lt; 1000) {
+  console.log("Saving...");
+  // saved never changes, so this never stops
+}</code></pre>
+<p>Something inside the loop must move it towards the end. If this happens in the VS Code terminal, press <b>Ctrl + C</b> to stop the program.</p>
+<h3>One step too many</h3>
+<p>With <code>i &lt;= fees.length</code>, the loop also reads <code>fees[4]</code>, which doesn't exist. Its value is <code>undefined</code>, and the total becomes <code>NaN</code> (“not a number”). For lists, use <code>&lt;</code>.</p>
+<h3>When not to use a loop</h3>
+<p>If something happens only once, you don't need a loop. To make a single decision, use <code>if</code>.</p>
+
+<h2>7. Words</h2>
+<div class="scroll"><table>
+<tr><th>English</th><th>Simple definition</th><th>Português</th></tr>
+<tr><td>loop</td><td>Code that repeats</td><td>laço de repetição</td></tr>
+<tr><td>iteration</td><td>One repetition of the loop</td><td>iteração</td></tr>
+<tr><td>condition</td><td>A test that is true or false</td><td>condição</td></tr>
+<tr><td>loop body</td><td>The code between <code>{ }</code></td><td>corpo do laço</td></tr>
+<tr><td>array</td><td>A list of values</td><td>array, vetor</td></tr>
+<tr><td>index</td><td>A position in the list, starting at 0</td><td>índice</td></tr>
+<tr><td>increment</td><td>To increase a value, usually by 1</td><td>incrementar</td></tr>
+<tr><td>infinite loop</td><td>A loop that never stops</td><td>laço infinito</td></tr></table></div>
+
+<h2>8. Source</h2>
+<p><b>Read next:</b> <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration">MDN: Loops and iteration</a>. Read only the parts about <code>for</code> and <code>while</code> for now.</p>
+</main></body></html>
